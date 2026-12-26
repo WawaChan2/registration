@@ -3,18 +3,19 @@ package com.wawa.registration.controller;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.wawa.registration.model.Event;
 import com.wawa.registration.service.EventService;
 
-@RestController
+@Controller
 @RequestMapping("/events")
 public class EventController {
   private final EventService eventService;
@@ -24,18 +25,33 @@ public class EventController {
   }
 
   @PostMapping
-  public int createEvent(@RequestBody Event event) {
-    return eventService.registerEvent(event);
+  public String createEvent(@ModelAttribute("event") Event event, RedirectAttributes redirectAttributes) {
+    try {
+      eventService.registerEvent(event);
+    } catch (IllegalArgumentException e) {
+      redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+      return "redirect:/events/error";
+    }
+
+    return "redirect:/events";
   }
 
   @GetMapping
-  public List<Event> getAllEvents() {
-    return eventService.getAllEvents();
+  public String getAllEvents(Model model) {
+    List<Event> events = eventService.getAllEvents();
+    model.addAttribute("events", events);
+    return "events";
   }
 
   @GetMapping("/{id}")
-  public ResponseEntity<Event> getEventById(@PathVariable Long id) {
+  public String getEventById(@PathVariable Long id, Model model) {
     Optional<Event> event = eventService.getEventById(id);
-    return ResponseEntity.of(event);
+    model.addAttribute("event", event.orElse(null));
+    return "event-detail";
+  }
+
+  @GetMapping("/error")
+  public String showError() {
+    return "error";
   }
 }

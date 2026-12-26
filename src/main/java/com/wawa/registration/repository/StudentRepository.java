@@ -44,4 +44,24 @@ public class StudentRepository {
     return jdbcTemplate.queryForStream(sql, rowMapper, id).findFirst();
   }
 
+  public boolean existsByMatricNumber(String matricNumber) {
+    String sql = """
+        SELECT COUNT(*)
+        FROM students
+        WHERE LOWER(matric_number) = LOWER(?)
+        """;
+    Integer count = jdbcTemplate.queryForObject(sql, Integer.class, matricNumber.trim());
+    return count != null && count > 0;
+  }
+
+  public boolean existsByEmail(String email) {
+    String sql = """
+        SELECT COUNT(*)
+        FROM students
+        WHERE LOWER(email) = LOWER(?)
+        """;
+    Integer count = jdbcTemplate.queryForObject(sql, Integer.class, email.trim());
+    return count != null && count > 0;
+  }
+
 }

@@ -4,6 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Events</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
   </head>
-  <body></body>
+  <body>
+    <div th:replace="~{fragments/common :: navbar}"></div>
+    <div class="container">
+      <h1>Events</h1>
+      <div class="card-container">
+        <article class="card" th:each="event : ${events}" th:object="${event}">
+          <h3 th:text="|Title: *{title}|">Title</h3>
+          <p th:text="|Description: *{description}|">Description</p>
+          <p th:text="|Venue: *{venue}|">Venue</p>
+          <p
+            th:text="|Start Datetime: *{#temporals.format(startDatetime, 'dd MMM yyyy HH:mm')}|"
+          >
+            Start Datetime
+          </p>
+          <p
+            th:text="|End Datetime: *{#temporals.format(endDatetime, 'dd MMM yyyy HH:mm')}|"
+          >
+            End Datetime
+          </p>
+          <p th:text="|Max Capacity: *{maxCapacity}|">Max Capacity</p>
+          <p
+            th:text="|Registration Deadline: *{#temporals.format(registrationDeadline, 'dd MMM yyyy HH:mm')}|"
+          >
+            Registration Deadline
+          </p>
+        </article>
+      </div>
+    </div>
+  </body>
 </html>

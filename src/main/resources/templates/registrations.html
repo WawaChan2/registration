@@ -4,6 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Registrations</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
   </head>
-  <body></body>
+  <body>
+    <div th:replace="~{fragments/common :: navbar}"></div>
+    <div class="container">
+      <h1>Registrations</h1>
+      <div class="filter-group">
+        <form th:action="@{/registrations}" method="get">
+          <select name="studentId" onchange="this.form.submit()">
+            <option
+              th:each="student : ${students}"
+              th:value="${student.id}"
+              th:text="${student.name}"
+              th:selected="${registrations[0].studentName == student.name}"
+            >
+              Option
+            </option>
+          </select>
+        </form>
+        <form th:action="@{/registrations}" method="get">
+          <select name="eventId" onchange="this.form.submit()">
+            <option
+              th:each="event : ${events}"
+              th:value="${event.id}"
+              th:text="${event.title}"
+              th:selected="${registrations[0].eventTitle == event.title}"
+            >
+              Option
+            </option>
+          </select>
+        </form>
+      </div>
+      <div class="card-container">
+        <article
+          class="card"
+          th:each="registration : ${registrations}"
+          th:object="${registration}"
+        >
+          <p th:text="|Student Name: *{studentName}|">Name</p>
+          <p th:text="|Event Title: *{eventTitle}|">Matric No.</p>
+          <p th:text="|Status: *{status}|">Email</p>
+        </article>
+      </div>
+    </div>
+  </body>
 </html>

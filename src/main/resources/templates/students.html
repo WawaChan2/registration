@@ -4,16 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Students</title>
+
+    <link rel="stylesheet" th:href="@{/css/base.css}" />
   </head>
   <body>
-    <ul>
-      <li
-        th:each="student : ${students}"
-        th:object="${student}"
-        th:text="*{name}"
-      >
-        John Doe
-      </li>
-    </ul>
+    <div th:replace="~{fragments/common :: navbar}"></div>
+    <div class="container">
+      <h1>Students</h1>
+      <div class="card-container">
+        <article
+          class="card"
+          th:each="student : ${students}"
+          th:object="${student}"
+        >
+          <h3 th:text="|Name: *{name}|">Name</h3>
+          <p th:text="|Matric No.: *{matricNumber}|">Matric No.</p>
+          <p th:text="|Email: *{email}|">Email</p>
+        </article>
+      </div>
+    </div>
   </body>
 </html>

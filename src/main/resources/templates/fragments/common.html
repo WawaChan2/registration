@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <header th:fragment="navbar">
+      <nav>
+        <ul class="nav-list">
+          <li>
+            <a
+              th:classappend="${#strings.startsWith(currentUri, '/students')} ? 'active'"
+              th:href="@{/students}"
+              >Students</a
+            >
+          </li>
+          <li>
+            <a
+              th:classappend="${#strings.startsWith(currentUri, '/events')} ? 'active'"
+              th:href="@{/events}"
+              >Events</a
+            >
+          </li>
+          <li>
+            <a
+              th:classappend="${#strings.startsWith(currentUri, '/registrations')} ? 'active'"
+              th:href="@{/registrations}"
+              >Registrations</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+  </body>
+</html>

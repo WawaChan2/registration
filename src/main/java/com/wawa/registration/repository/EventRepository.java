@@ -25,7 +25,7 @@ public class EventRepository {
         VALUES (?, ?, ?, ?, ?, ?, ?)
         """;
     return jdbcTemplate.update(sql, event.getTitle(), event.getDescription(), event.getVenue(),
-        event.getStartDateTime(), event.getEndDateTime(), event.getMaxCapacity(), event.getRegistrationDeadline());
+        event.getStartDatetime(), event.getEndDatetime(), event.getMaxCapacity(), event.getRegistrationDeadline());
   }
 
   public List<Event> findAll() {

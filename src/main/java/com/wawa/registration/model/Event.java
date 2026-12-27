@@ -15,8 +15,8 @@ public class Event {
   private String title;
   private String description;
   private String venue;
-  private LocalDateTime startDateTime;
-  private LocalDateTime endDateTime;
+  private LocalDateTime startDatetime;
+  private LocalDateTime endDatetime;
   private Integer maxCapacity;
   private LocalDateTime registrationDeadline;
   private Instant createdAt;

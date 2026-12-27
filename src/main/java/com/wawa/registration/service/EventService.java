@@ -20,8 +20,8 @@ public class EventService {
 
   @Transactional
   public int registerEvent(Event event) {
-    LocalDateTime startDateTime = event.getStartDateTime();
-    LocalDateTime endDateTime = event.getEndDateTime();
+    LocalDateTime startDateTime = event.getStartDatetime();
+    LocalDateTime endDateTime = event.getEndDatetime();
     LocalDateTime registrationDeadline = event.getRegistrationDeadline();
 
     if (startDateTime.compareTo(endDateTime) > 0)

@@ -28,7 +28,7 @@ public class StudentController {
   public String createStudent(@ModelAttribute("student") Student student, RedirectAttributes redirectAttributes) {
     try {
       studentService.registerStudent(student);
-    } catch (IllegalArgumentException e) {
+    } catch (Exception e) {
       redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
       return "redirect:/students/error";
     }
@@ -40,6 +40,7 @@ public class StudentController {
   public String getAllStudents(Model model) {
     List<Student> students = studentService.getAllStudents();
     model.addAttribute("students", students);
+    model.addAttribute("student", new Student());
     return "students";
   }
 

@@ -28,7 +28,7 @@ public class EventController {
   public String createEvent(@ModelAttribute("event") Event event, RedirectAttributes redirectAttributes) {
     try {
       eventService.registerEvent(event);
-    } catch (IllegalArgumentException e) {
+    } catch (Exception e) {
       redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
       return "redirect:/events/error";
     }
@@ -40,6 +40,7 @@ public class EventController {
   public String getAllEvents(Model model) {
     List<Event> events = eventService.getAllEvents();
     model.addAttribute("events", events);
+    model.addAttribute("event", new Event());
     return "events";
   }
 

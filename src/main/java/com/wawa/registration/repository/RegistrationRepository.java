@@ -24,8 +24,8 @@ public class RegistrationRepository {
 
   public int[] save(List<Registration> registrations) {
     String sql = """
-        INSERT INTO registrations (student_id, event_id, status)
-        VALUES (:studentId, :eventId, :status)
+        INSERT INTO registrations (student_id, event_id)
+        VALUES (:studentId, :eventId)
         """;
     SqlParameterSource[] batch = SqlParameterSourceUtils.createBatch(registrations);
     return namedParameterJdbcTemplate.batchUpdate(sql, batch);

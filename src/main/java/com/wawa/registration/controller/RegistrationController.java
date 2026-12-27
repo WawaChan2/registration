@@ -2,6 +2,7 @@ package com.wawa.registration.controller;
 
 import java.util.List;
 
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -38,8 +39,12 @@ public class RegistrationController {
       RedirectAttributes redirectAttributes) {
     try {
       registrationService.addRegistrations(List.of(registration));
-    } catch (IllegalArgumentException e) {
-      redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+    } catch (Exception e) {
+      if (e instanceof DuplicateKeyException)
+        redirectAttributes.addFlashAttribute("errorMessage", "Student has already registerd for this event");
+      else
+        redirectAttributes.addFlashAttribute("errorMessage", e.getMessage());
+
       return "redirect:/registrations/error";
     }
 
@@ -54,6 +59,7 @@ public class RegistrationController {
     model.addAttribute("students", students);
     model.addAttribute("events", events);
     model.addAttribute("registrations", registrations);
+    model.addAttribute("registration", new Registration());
     return "registrations";
   }
 
@@ -65,6 +71,7 @@ public class RegistrationController {
     model.addAttribute("students", students);
     model.addAttribute("events", events);
     model.addAttribute("registrations", registrations);
+    model.addAttribute("registration", new Registration());
     return "registrations";
   }
 
@@ -76,6 +83,7 @@ public class RegistrationController {
     model.addAttribute("students", students);
     model.addAttribute("events", events);
     model.addAttribute("registrations", registrations);
+    model.addAttribute("registration", new Registration());
     return "registrations";
   }
 

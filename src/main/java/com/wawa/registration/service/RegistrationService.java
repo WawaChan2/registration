@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.wawa.registration.enums.RegistrationStatus;
 import com.wawa.registration.model.DisplayRegistration;
 import com.wawa.registration.model.Registration;
 import com.wawa.registration.repository.RegistrationRepository;
@@ -20,11 +19,6 @@ public class RegistrationService {
 
   @Transactional
   public int[] addRegistrations(List<Registration> registrations) {
-    registrations.forEach(registration -> {
-      if (registration.getStatus() != RegistrationStatus.PENDING)
-        throw new IllegalArgumentException("Pending should be the default status");
-    });
-
     return registrationRepository.save(registrations);
   }
 

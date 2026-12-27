@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.wawa.registration.enums.RegistrationStatus;
+import com.wawa.registration.model.DisplayRegistration;
 import com.wawa.registration.model.Registration;
 import com.wawa.registration.repository.RegistrationRepository;
 
@@ -27,15 +28,15 @@ public class RegistrationService {
     return registrationRepository.save(registrations);
   }
 
-  public List<Registration> getAllRegistrations() {
+  public List<DisplayRegistration> getAllRegistrations() {
     return registrationRepository.findAll();
   }
 
-  public List<Registration> getRegistrationsByStudentId(Long studentId) {
+  public List<DisplayRegistration> getRegistrationsByStudentId(Long studentId) {
     return registrationRepository.findByStudentId(studentId);
   }
 
-  public List<Registration> getRegistrationsByEventId(Long eventId) {
+  public List<DisplayRegistration> getRegistrationsByEventId(Long eventId) {
     return registrationRepository.findByEventId(eventId);
   }
 }

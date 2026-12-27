@@ -10,12 +10,13 @@ import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.jdbc.core.namedparam.SqlParameterSourceUtils;
 import org.springframework.stereotype.Repository;
 
+import com.wawa.registration.model.DisplayRegistration;
 import com.wawa.registration.model.Registration;
 
 @Repository
 public class RegistrationRepository {
   private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
-  private final RowMapper<Registration> rowMapper = new BeanPropertyRowMapper<>(Registration.class);
+  private final RowMapper<DisplayRegistration> rowMapper = new BeanPropertyRowMapper<>(DisplayRegistration.class);
 
   public RegistrationRepository(NamedParameterJdbcTemplate namedParameterJdbcTemplate) {
     this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
@@ -30,19 +31,29 @@ public class RegistrationRepository {
     return namedParameterJdbcTemplate.batchUpdate(sql, batch);
   }
 
-  public List<Registration> findAll() {
+  public List<DisplayRegistration> findAll() {
     String sql = """
-        SELECT *
+        SELECT
+          students.name AS student_name,
+          events.title AS event_title,
+          registrations.status AS status
         FROM registrations
+        JOIN students ON registrations.student_id = students.id
+        JOIN events ON registrations.event_id = events.id
         """;
     return namedParameterJdbcTemplate.query(sql, rowMapper);
   }
 
-  public List<Registration> findByStudentId(Long studentId) {
+  public List<DisplayRegistration> findByStudentId(Long studentId) {
     String sql = """
-        SELECT *
+        SELECT
+          students.name AS student_name,
+          events.title AS event_title,
+          registrations.status AS status
         FROM registrations
-        WHERE student_id = :studentId
+        JOIN students ON registrations.student_id = students.id
+        JOIN events ON registrations.event_id = events.id
+        WHERE students.id = :studentId
         """;
 
     MapSqlParameterSource params = new MapSqlParameterSource("studentId", studentId);
@@ -50,11 +61,16 @@ public class RegistrationRepository {
     return namedParameterJdbcTemplate.query(sql, params, rowMapper);
   }
 
-  public List<Registration> findByEventId(Long eventId) {
+  public List<DisplayRegistration> findByEventId(Long eventId) {
     String sql = """
-        SELECT *
+        SELECT
+          students.name AS student_name,
+          events.title AS event_title,
+          registrations.status AS status
         FROM registrations
-        WHERE event_id = :eventId
+        JOIN students ON registrations.student_id = students.id
+        JOIN events ON registrations.event_id = events.id
+        WHERE events.id = :eventId
         """;
 
     MapSqlParameterSource params = new MapSqlParameterSource("eventId", eventId);

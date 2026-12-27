@@ -25,3 +25,32 @@ ul.nav-list li a:hover {
 ul.nav-list li a.active {
   background-color: #04aa6d;
 }
+
+h1 {
+  margin-block: 0.67em;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px;
+}
+
+.filter-group {
+  display: flex;
+  gap: 8px;
+}
+
+.card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  background-color: #dbe0e5;
+  border: 2px solid black;
+  border-radius: 12px;
+  padding: 16px;
+}

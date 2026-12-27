@@ -17,22 +17,98 @@
           <p th:text="|Description: *{description}|">Description</p>
           <p th:text="|Venue: *{venue}|">Venue</p>
           <p
-            th:text="|Start Datetime: *{#temporals.format(startDatetime, 'dd MMM yyyy HH:mm')}|"
+            th:text="|Start Datetime: *{#temporals.format(startDatetime, 'dd MMM yyyy HH:mm:ss')}|"
           >
             Start Datetime
           </p>
           <p
-            th:text="|End Datetime: *{#temporals.format(endDatetime, 'dd MMM yyyy HH:mm')}|"
+            th:text="|End Datetime: *{#temporals.format(endDatetime, 'dd MMM yyyy HH:mm:ss')}|"
           >
             End Datetime
           </p>
           <p th:text="|Max Capacity: *{maxCapacity}|">Max Capacity</p>
           <p
-            th:text="|Registration Deadline: *{#temporals.format(registrationDeadline, 'dd MMM yyyy HH:mm')}|"
+            th:text="|Registration Deadline: *{#temporals.format(registrationDeadline, 'dd MMM yyyy HH:mm:ss')}|"
           >
             Registration Deadline
           </p>
         </article>
+        <form th:action="@{/events}" th:object="${event}" method="post">
+          <h2>Add an Event</h2>
+          <div class="form-group">
+            <label for="title">Title:</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              th:field="*{title}"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="description">Description:</label>
+            <textarea
+              id="description"
+              name="description"
+              th:field="*{description}"
+            >
+            </textarea>
+          </div>
+          <div class="form-group">
+            <label for="venue">Venue:</label>
+            <input
+              type="text"
+              id="venue"
+              name="venue"
+              th:field="*{venue}"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="start-datetime">Start Datetime:</label>
+            <input
+              type="datetime-local"
+              step="1"
+              id="start-datetime"
+              name="start-datetime"
+              th:field="*{startDatetime}"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="end-datetime">End Datetime:</label>
+            <input
+              type="datetime-local"
+              step="1"
+              id="end-datetime"
+              name="end-datetime"
+              th:field="*{endDatetime}"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="max-capacity">Max Capacity:</label>
+            <input
+              type="number"
+              id="max-capacity"
+              name="max-capacity"
+              th:field="*{maxCapacity}"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="registration-deadline">Registration Deadline:</label>
+            <input
+              type="datetime-local"
+              step="1"
+              id="registration-deadline"
+              name="registration-deadline"
+              th:field="*{registrationDeadline}"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-submit">Submit</button>
+        </form>
       </div>
     </div>
   </body>
